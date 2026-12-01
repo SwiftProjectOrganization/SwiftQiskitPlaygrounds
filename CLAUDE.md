@@ -45,17 +45,6 @@ Prefer the `xcode-tools` MCP tools (`BuildProject`, `XcodeRefreshCodeIssuesInFil
   Folder and rebuild. For package problems use File > Packages > Resolve Package Versions.
 - There are no unit tests in this repository; a page is verified by building and executing it.
 
-## Repository layout
-
-| Path | Contents |
-|---|---|
-| `SwiftQiskitPlaygrounds.xcodeproj` | Xcode project with the SwiftQiskit package dependency |
-| `SwiftQiskitPlaygrounds.playground/Pages/` | The pages, `NNName.xcplaygroundpage/Contents.swift` |
-| `PlaygroundDeps/` | Framework target that links `SwiftQiskit` and `SwiftQiskitViews` |
-| `Documentation/` | API reference documents `01`–`09` |
-| `Tools/` | Command-line helpers; `QiskitFigures` defines the Bloch sphere, chart and tensor diagram figures and exports them as PNG and PDF |
-| `README.md` | Overview, page table, API document table |
-
 ## Page conventions
 
 - A page is `NNName.xcplaygroundpage/Contents.swift`; numbering follows the introduction
@@ -73,13 +62,8 @@ Prefer the `xcode-tools` MCP tools (`BuildProject`, `XcodeRefreshCodeIssuesInFil
 
 ## Figures
 
-`Tools/QiskitFigures` is a local Swift package (see its `README.md`). Its `QiskitFigures` library lists the figures
-(`Figures.all`, `Figures.named(_:)`), and the playground pages can show them. Its `ExportFigures`
-executable writes them as PNG and PDF, because `writePNG`/`writePDF` fail inside a playground
-(Xcode 27.2, libcups load error). To add a figure, add an entry in `BlochFigures.swift`,
-`ChartFigures.swift` or `TensorFigures.swift`. Run
-`swift run --package-path Tools/QiskitFigures ExportFigures [--list] [--out <folder>] [--format png|pdf|both] [name-or-group ...]`;
-the default folder is `~/Documents/QiskitFigures`.
+`Tools/QiskitFigures` holds the figure library and the `ExportFigures` exporter; its
+`CLAUDE.md` has the details (`writePNG`/`writePDF` fail inside a playground, so export with the tool).
 
 ## Conventions & gotchas
 
